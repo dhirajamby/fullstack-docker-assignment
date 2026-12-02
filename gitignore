@@ -1,0 +1,21 @@
+
+# Node.js
+node_modules/
+npm-debug.log
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.env
+.python-version
+
+# IDE
+.vscode/
+.idea/
+
+# Mac
+.DS_Store
+
+# Docker
+*.log
