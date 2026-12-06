@@ -152,3 +152,16 @@ Git is used for version control.
 
 GitHub repository:
 https://github.com/dhirajamby/fullstack-docker-assignment
+## 9. Docker Hub Repositories
+
+The Docker images are published on Docker Hub.
+
+### Backend Image
+Repository: dhirajamby/fullstack-backend
+Tag: v1
+Docker Hub: https://hub.docker.com/r/dhirajamby/fullstack-backend
+
+### Frontend Image
+Repository: dhirajamby/fullstack-frontend
+Tag: v1
+Docker Hub: https://hub.docker.com/r/dhirajamby/fullstack-frontend
