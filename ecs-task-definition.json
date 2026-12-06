@@ -1,0 +1,36 @@
+{
+  "family": "fullstack-task",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+"runtimePlatform": {
+  "cpuArchitecture": "ARM64",
+  "operatingSystemFamily": "LINUX"
+},
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "arn:aws:iam::265315779833:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "flask-backend",
+      "image": "265315779833.dkr.ecr.ap-southeast-2.amazonaws.com/flask-backend:v1",
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 5000,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    {
+      "name": "node-frontend",
+      "image": "265315779833.dkr.ecr.ap-southeast-2.amazonaws.com/node-frontend:v2",
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 3000,
+          "protocol": "tcp"
+        }
+      ]
+    }
+  ]
+}
