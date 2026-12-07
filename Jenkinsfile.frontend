@@ -11,19 +11,25 @@ pipeline {
 
         stage('Build Express Frontend') {
             steps {
-                sh 'docker compose -p flask-deployment-pipeline build frontend'
+                sh '''
+                    cd /opt/fullstack-docker-assignment/frontend
+                    npm install
+                '''
             }
         }
 
         stage('Deploy Express Frontend') {
             steps {
-                sh 'docker compose -p flask-deployment-pipeline up -d frontend'
+                sh 'sudo systemctl restart express'
             }
         }
 
         stage('Verify Deployment') {
             steps {
-                sh 'docker compose -p flask-deployment-pipeline ps frontend'
+                sh '''
+                    sudo systemctl is-active express
+                    curl -f http://localhost:3000/
+                '''
             }
         }
     }
