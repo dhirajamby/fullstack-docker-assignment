@@ -1,167 +1,92 @@
+# Full Stack Application – AWS, Docker and Kubernetes
 
-# Full Stack Application – Docker & Kubernetes Deployment
+## Project Overview
+A full-stack contact form application using Node.js, Express.js, Python Flask and Docker. The frontend communicates with the Flask backend to process user submissions.
 
-## 1. Project Overview
+## Technologies
+- Node.js and Express.js
+- Python and Flask
+- Docker and Docker Compose
+- AWS EC2, VPC, ECR, ECS and Fargate
+- Terraform
+- Amazon S3 and DynamoDB for Terraform remote state and locking
+- Kubernetes and Minikube
+- Jenkins
+- Git and GitHub
 
-This project demonstrates the development and containerization of a full-stack web application using Node.js, Express.js, Python Flask, Docker and Docker Compose.
+## Application Architecture
+User → Express.js Frontend → Flask Backend → Response
 
-The application provides a contact form through which users can submit their name, email address and message. The frontend communicates with the Flask backend to process submitted data.
+Frontend port: 3000
+Backend port: 5000
 
-## 2. Technologies Used
+## Project Structure
+- `backend/` – Flask application and Dockerfile
+- `frontend/` – Express application and Dockerfile
+- `part1-terraform/` – Single EC2 deployment
+- `part2-terraform/` – Separate EC2 deployment
+- `part3-terraform/` – AWS ECS and ECR deployment
+- `k8s/` – Kubernetes manifests
+- `docker-compose.yml` – Local container deployment
+- `Jenkinsfile.backend` – Jenkins pipeline
+- `ecs-task-definition.json` – ECS task definition
 
-| Technology | Purpose |
-|---|---|
-| Node.js | JavaScript runtime |
-| Express.js | Frontend web server |
-| Python Flask | Backend API |
-| Docker | Application containerization |
-| Docker Compose | Multi-container orchestration |
-| Docker Hub | Container image repository |
-| AWS ECS | Container deployment configuration |
-| AWS ECR | Container image registry |
-| Kubernetes | Container orchestration |
-| Git & GitHub | Version control and source code management |
+## Local Docker Deployment
+Start the application:
 
-## 3. Project Architecture
+    sudo docker compose up -d --build
+    sudo docker compose ps
 
-The application follows a frontend-backend architecture.
-
-User → Express.js Frontend → Flask Backend → Response to Frontend
-
-Docker Compose manages the frontend and backend containers.
-
-## 4. Project Structure
-
-```text
-fullstack-docker-assignment/
-│
-├── backend/
-│   ├── app.py
-│   ├── Dockerfile
-│   └── requirements.txt
-│
-├── frontend/
-│   ├── index.html
-│   ├── server.js
-│   ├── package.json
-│   └── Dockerfile
-│
-├── k8s/
-│   ├── flask-deployment.yaml
-│   ├── flask-service.yaml
-│   ├── frontend-deployment.yaml
-│   └── frontend-service.yaml
-│
-├── ecs-task-definition.json
-├── docker-compose.yml
-├── .gitignore
-└── README.md
-```
-
-## 5. Run Using Docker Compose
-
-Prerequisites:
-- Docker installed
-- Docker Compose available
-
-Execute:
-
-```bash
-docker compose up --build -d
-```
-
-Check running containers:
-
-```bash
-docker ps
-```
-
-Access the frontend through the configured application port in your browser.
+Open http://localhost:3000
 
 Stop the application:
 
-```bash
-docker compose down
-```
+    sudo docker compose down
 
-## 6. AWS ECS Deployment Configuration
+## AWS Terraform Deployments
 
-The project includes an ECS task definition JSON file.
+### Part 1 – Single EC2
+Frontend and backend deployed on one EC2 instance.
 
-It provides a configuration for deploying the frontend and backend containers through Amazon Elastic Container Service (ECS).
+    cd part1-terraform
+    terraform init
+    terraform validate
+    terraform plan
 
-Amazon Elastic Container Registry (ECR) can be used to store the Docker images.
+### Part 2 – Separate EC2 Instances
+Frontend and backend deployed on separate EC2 instances within a VPC.
 
-## 7. Kubernetes Deployment Configuration
+    cd part2-terraform
+    terraform init
+    terraform validate
+    terraform plan
 
-The `k8s` directory contains Kubernetes deployment and service manifests for:
+### Part 3 – ECS and ECR
+Containerised services deployed using AWS ECS, ECR, Fargate and an Application Load Balancer.
 
-- Flask backend
-- Frontend application
+    cd part3-terraform
+    terraform init
+    terraform validate
+    terraform plan
 
-These YAML files define the deployment and service configurations required for Kubernetes.
+Run `terraform apply` only when you intend to create or modify AWS resources. AWS charges may apply.
 
-## 8. Version Control
+## Terraform Remote State
+Terraform state is stored in a shared S3 bucket, with DynamoDB used for state locking.
 
-The source code and deployment configurations are maintained in GitHub.
+- Part 1: `part1/terraform.tfstate`
+- Part 2: `part2/terraform.tfstate`
+- Part 3: `part3/terraform.tfstate`
 
-Repository:
+## Kubernetes Deployment
+
+    minikube start
+    kubectl apply -f k8s/
+    kubectl get deployments
+    kubectl get services
+
+## GitHub Repository
 https://github.com/dhirajamby/fullstack-docker-assignment
 
-## 9. Project Outcome
-
-Successfully developed a full-stack application and prepared containerization and deployment configurations using Docker, Docker Compose, AWS ECS and Kubernetes.
-
-This project demonstrates practical understanding of full-stack application deployment and container orchestration.
-## 5. Docker Deployment
-
-The application is containerized using Docker.
-
-Docker Compose is used to manage the frontend and backend containers.
-
-### Build and Run
-
-docker-compose up --build
-
-### Stop Containers
-
-docker-compose down
-
-## 6. AWS ECS Deployment
-
-The application includes an ECS task definition.
-
-AWS ECR is used to store Docker images.
-
-AWS ECS is used to deploy and manage application containers.
-
-## 7. Kubernetes Deployment
-
-Kubernetes YAML configuration files are included in the k8s folder.
-
-The configuration includes:
-
-- Flask Backend Deployment
-- Flask Backend Service
-- Frontend Deployment
-- Frontend Service
-
-## 8. Version Control
-
-Git is used for version control.
-
-GitHub repository:
-https://github.com/dhirajamby/fullstack-docker-assignment
-## 9. Docker Hub Repositories
-
-The Docker images are published on Docker Hub.
-
-### Backend Image
-Repository: dhirajamby/fullstack-backend
-Tag: v1
-Docker Hub: https://hub.docker.com/r/dhirajamby/fullstack-backend
-
-### Frontend Image
-Repository: dhirajamby/fullstack-frontend
-Tag: v1
-Docker Hub: https://hub.docker.com/r/dhirajamby/fullstack-frontend
+## Project Outcome
+Completed deployment configurations for single EC2, separate EC2 instances and AWS ECS, along with local Docker, Kubernetes and Jenkins implementation.
