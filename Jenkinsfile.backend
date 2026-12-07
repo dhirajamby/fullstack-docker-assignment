@@ -1,0 +1,30 @@
+
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Build Flask Backend') {
+            steps {
+                sh 'docker compose -p flask-deployment-pipeline build backend'
+            }
+        }
+
+        stage('Deploy Flask Backend') {
+            steps {
+                sh 'docker compose -p flask-deployment-pipeline up -d backend'
+            }
+        }
+
+        stage('Verify Deployment') {
+            steps {
+                sh 'docker compose -p flask-deployment-pipeline ps backend'
+            }
+        }
+    }
+}
