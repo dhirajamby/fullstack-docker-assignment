@@ -11,7 +11,7 @@ app.post("/submit", async (req, res) => {
 
     try {
         const response = await fetch(
-            `${process.env.BACKEND_URL || "http://flask-backend:5000"}/submit`,
+            `${process.env.BACKEND_URL || "http://backend:5000"}/submit`,
             {
                 method: "POST",
                 headers: {
